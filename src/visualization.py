@@ -150,3 +150,61 @@ def plot_statistics_convergence(df, ncols=2):
 
 
 
+
+def plot_statistics_convergence(df_statistics, df_theoretical):
+
+    gaussian_reference = {
+        "Mean": 0,
+        "Variance": 1,
+        "Skewness": 0,
+        "Excess kurtosis": 0
+    }
+
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+
+    axes = axes.flatten()
+
+    columns = df_statistics.columns
+
+    for i in range(len(columns)):
+
+        column = columns[i]
+        ax = axes[i]
+
+        x = df_statistics.index
+        y = df_statistics[column]
+
+        # Monte Carlo simulation
+        ax.plot(
+            x, y,
+            marker="o",
+            label="Simulation"
+        )
+
+        # Theoretical prediction
+        ax.plot(
+            df_theoretical.index,
+            df_theoretical[column],
+            color="green",
+            linestyle="-.",
+            label="Theory"
+        )
+
+        # Gaussian reference
+        ax.axhline(
+            y=gaussian_reference[column],
+            color="red",
+            linestyle="--",
+            label="Gaussian reference"
+        )
+
+        ax.set_xlabel("Number of samples (n)")
+        ax.set_ylabel(column)
+        ax.set_title(f"Convergence of {column}")
+
+        ax.legend()
+        ax.grid(alpha=0.2)
+
+    plt.tight_layout()
+
+    return fig
